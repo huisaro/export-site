@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "title": "轮毂精英 - 高端锻造铝合金轮毂",
+    "description": "专业销售高端锻造铝合金轮毂，提供单片式、两片式、三片式、碳纤维及卡车轮毂"
+  },
+  "nav": {
+    "home": "首页",
+    "shop": "产品",
+    "about": "关于我们",
+    "contact": "联系我们",
+    "login": "登录",
+    "logout": "退出",
+    "cart": "购物车"
+  },
+  "hero": {
+    "title": "轮毂精英",
+    "subtitle": "高端锻造铝合金轮毂专家",
+    "description": "为您的爱车提供最完美的轮毂解决方案",
+    "cta": "浏览产品"
+  },
+  "features": {
+    "freeShipping": {
+      "title": "免费配送",
+      "description": "购买一套轮毂即可享受免费配送服务"
+    },
+    "wideSelection": {
+      "title": "丰富选择",
+      "description": "大量轮毂款式可选，满足各种需求"
+    },
+    "satisfaction": {
+      "title": "满意保证",
+      "description": "100%满意度保证，品质有保障"
+    }
+  },
+  "products": {
+    "title": "产品系列",
+    "categories": {
+      "monoblock": "单片式",
+      "twoPieces": "两片式",
+      "threePieces": "三片式",
+      "carbon": "碳纤维",
+      "truck": "卡车"
+    },
+    "viewAll": "查看全部",
+    "addToCart": "加入购物车",
+    "price": "价格"
+  },
+  "about": {
+    "title": "关于我们",
+    "description": "轮毂精英致力于为客户提供最高品质的锻造铝合金轮毂。我们拥有多年的行业经验，产品涵盖单片式、两片式、三片式、碳纤维及卡车轮毂，尺寸从18英寸到26英寸不等。"
+  },
+  "contact": {
+    "title": "联系我们",
+    "name": "姓名",
+    "email": "邮箱",
+    "message": "留言",
+    "submit": "提交",
+    "success": "消息已发送，我们会尽快回复您！"
+  },
+  "footer": {
+    "newsletter": {
+      "title": "订阅资讯",
+      "placeholder": "输入您的邮箱",
+      "subscribe": "订阅"
+    },
+    "links": {
+      "products": "产品",
+      "about": "关于我们",
+      "contact": "联系我们",
+      "privacy": "隐私政策",
+      "terms": "服务条款"
+    },
+    "copyright": "© 2024 轮毂精英. 保留所有权利."
+  },
+  "admin": {
+    "title": "管理后台",
+    "dashboard": "仪表盘",
+    "products": "产品管理",
+    "content": "内容管理",
+    "settings": "设置",
+    "users": "用户管理",
+    "add": "添加",
+    "edit": "编辑",
+    "delete": "删除",
+    "save": "保存",
+    "cancel": "取消",
+    "search": "搜索",
+    "actions": "操作"
+  }
+}

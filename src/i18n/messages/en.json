@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "title": "Wheel Elite - Premium Forged Aluminum Wheels",
+    "description": "Professional sales of premium forged aluminum wheels, offering monoblock, 2-piece, 3-piece, carbon fiber and truck wheels"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About Us",
+    "contact": "Contact",
+    "login": "Login",
+    "logout": "Logout",
+    "cart": "Cart"
+  },
+  "hero": {
+    "title": "Wheel Elite",
+    "subtitle": "Premium Forged Aluminum Wheel Specialist",
+    "description": "Providing the perfect wheel solutions for your vehicle",
+    "cta": "Browse Products"
+  },
+  "features": {
+    "freeShipping": {
+      "title": "Free Shipping",
+      "description": "Enjoy free shipping when you purchase a set of wheels"
+    },
+    "wideSelection": {
+      "title": "Wide Selection",
+      "description": "Large variety of wheel styles to meet all needs"
+    },
+    "satisfaction": {
+      "title": "Satisfaction Guarantee",
+      "description": "100% satisfaction guarantee with quality assurance"
+    }
+  },
+  "products": {
+    "title": "Product Series",
+    "categories": {
+      "monoblock": "Monoblock",
+      "twoPieces": "2 Pieces",
+      "threePieces": "3 Pieces",
+      "carbon": "Carbon",
+      "truck": "Truck"
+    },
+    "viewAll": "View All",
+    "addToCart": "Add to Cart",
+    "price": "Price"
+  },
+  "about": {
+    "title": "About Us",
+    "description": "Wheel Elite is committed to providing customers with the highest quality forged aluminum wheels. With years of industry experience, our products cover monoblock, 2-piece, 3-piece, carbon fiber and truck wheels, ranging from 18 to 26 inches."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "submit": "Submit",
+    "success": "Message sent! We will get back to you soon!"
+  },
+  "footer": {
+    "newsletter": {
+      "title": "Newsletter",
+      "placeholder": "Enter your email",
+      "subscribe": "Subscribe"
+    },
+    "links": {
+      "products": "Products",
+      "about": "About Us",
+      "contact": "Contact",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service"
+    },
+    "copyright": "© 2024 Wheel Elite. All rights reserved."
+  },
+  "admin": {
+    "title": "Admin Panel",
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "content": "Content",
+    "settings": "Settings",
+    "users": "Users",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "search": "Search",
+    "actions": "Actions"
+  }
+}
