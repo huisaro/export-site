@@ -1,0 +1,97 @@
+version: '3.8'
+
+services:
+  # Next.js Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wheel-elite-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=file:./data/dev.db
+      - NEXTAUTH_URL=http://localhost:3000
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET:-your-secret-key-change-in-production}
+    volumes:
+      - app-data:/app/data
+      - uploads-data:/app/public/uploads
+    networks:
+      - wheel-elite-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/products"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: wheel-elite-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - uploads-data:/var/www/uploads:ro
+      - nginx-logs:/var/log/nginx
+      - certbot-data:/etc/letsencrypt:ro
+    depends_on:
+      - app
+    networks:
+      - wheel-elite-network
+
+  # Certbot for SSL (optional)
+  certbot:
+    image: certbot/certbot
+    container_name: wheel-elite-certbot
+    restart: unless-stopped
+    volumes:
+      - certbot-data:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+    networks:
+      - wheel-elite-network
+
+  # Database Backup Service
+  backup:
+    image: alpine:latest
+    container_name: wheel-elite-backup
+    restart: unless-stopped
+    volumes:
+      - app-data:/data:ro
+      - backup-data:/backup
+    command: >
+      sh -c "
+        apk add --no-cache sqlite tzdata &&
+        mkdir -p /backup &&
+        while true; do
+          TIMESTAMP=\$$(date +%Y%m%d_%H%M%S)
+          cp /data/dev.db /backup/dev.db.\$$TIMESTAMP.backup
+          find /backup -name '*.backup' -mtime +7 -delete
+          sleep 86400
+        done
+      "
+    networks:
+      - wheel-elite-network
+
+volumes:
+  app-data:
+    driver: local
+  uploads-data:
+    driver: local
+  nginx-logs:
+    driver: local
+  certbot-data:
+    driver: local
+  backup-data:
+    driver: local
+
+networks:
+  wheel-elite-network:
+    driver: bridge
