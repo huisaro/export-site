@@ -56,15 +56,18 @@ model VerificationToken {
 }
 
 model Product {
-  id          String   @id @default(cuid())
-  sku         String   @unique
-  price       Float
-  category    String
-  images      String?
-  sizes       String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id           String    @id @default(cuid())
+  sku          String    @unique
+  price        Float
+  category     String
+  images       String?   // JSON array of image URLs
+  sizes        String?   // JSON array of available sizes
+  stock        Int       @default(0)
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
   translations ProductTranslation[]
+  orderItems   OrderItem[]
 }
 
 model ProductTranslation {
@@ -106,4 +109,35 @@ model Setting {
   value     String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  status      String      @default("PENDING")
+  total       Float
+  customerName String
+  customerEmail String
+  customerPhone String?
+  shippingAddress String
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  items       OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String
+  quantity  Int
+  price     Float
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+model Image {
+  id          String   @id @default(cuid())
+  filename    String
+  url         String
+  productId   String?
+  createdAt   DateTime @default(now())
 }

@@ -4,6 +4,8 @@ import { Link } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Truck, Package, ShieldCheck, ChevronRight } from "lucide-react";
+import { prisma } from "@/lib/prisma";
+import Image from "next/image";
 
 export async function generateMetadata({
   params,
@@ -19,8 +21,40 @@ export async function generateMetadata({
   };
 }
 
-export default function HomePage() {
+async function getFeaturedProducts(locale: string) {
+  const products = await prisma.product.findMany({
+    where: {
+      isActive: true,
+    },
+    include: {
+      translations: {
+        where: { locale },
+      },
+    },
+    take: 4,
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+
+  return products.map((product) => ({
+    id: product.id,
+    sku: product.sku,
+    price: product.price,
+    category: product.category,
+    images: product.images ? JSON.parse(product.images) : [],
+    name: product.translations[0]?.name || product.sku,
+  }));
+}
+
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
   const t = useTranslations();
+  const featuredProducts = await getFeaturedProducts(locale);
 
   const features = [
     {
@@ -96,13 +130,68 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Featured Products Section */}
+      {featuredProducts.length > 0 && (
+        <section className="py-10 sm:py-16">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between mb-8 sm:mb-12">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-bold mb-2">Featured Products</h2>
+                <p className="text-gray-600">Our latest and most popular wheels</p>
+              </div>
+              <Link href="/products">
+                <Button variant="outline" className="hidden sm:flex">
+                  View All
+                  <ChevronRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+              {featuredProducts.map((product) => (
+                <Link key={product.id} href={`/products`} className="group">
+                  <Card className="overflow-hidden border-0 shadow-md hover:shadow-lg transition-shadow">
+                    <div className="aspect-square bg-gray-100 relative overflow-hidden">
+                      {product.images?.[0] ? (
+                        <Image
+                          src={product.images[0]}
+                          alt={product.name}
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <div className="w-20 h-20 bg-gray-300 rounded-full" />
+                        </div>
+                      )}
+                    </div>
+                    <CardContent className="p-3 sm:p-4">
+                      <p className="text-xs text-gray-500 mb-1">{product.sku}</p>
+                      <h3 className="font-semibold text-sm sm:text-base mb-2 line-clamp-1">{product.name}</h3>
+                      <p className="text-base sm:text-lg font-bold">{product.price.toLocaleString()} DKK</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-6 sm:hidden">
+              <Link href="/products">
+                <Button variant="outline" className="w-full">
+                  View All Products
+                  <ChevronRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Categories Section */}
-      <section className="py-10 sm:py-16">
+      <section className="py-10 sm:py-16 bg-gray-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">{t("products.title")}</h2>
             <p className="text-gray-600 max-w-2xl mx-auto px-4 sm:px-0">
-              {t("hero.description")}
+              Browse our wide selection of premium forged wheels
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
